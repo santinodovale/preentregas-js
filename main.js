@@ -8,14 +8,18 @@ class Producto {
   }
 
   sumarIva() {
-    return this.precio * 1.21;
+    const precioConIva = this.precio * 1.21;
+    console.log("Cálculo de IVA para " + this.nombre + ": $" + precioConIva + " USD");
+    return precioConIva;
   }
 
   vender(cantidad) {
     if (this.stock >= cantidad) {
       this.stock = this.stock - cantidad;
+      console.log("Venta realizada de " + cantidad + " unidad(es) de " + this.nombre + ". Stock restante: " + this.stock);
       return true;
     } else {
+      console.log("Intento de venta fallido para " + this.nombre + ". Stock insuficiente (" + this.stock + " disponibles)");
       return false;
     }
   }
@@ -23,6 +27,7 @@ class Producto {
   aplicarDescuento(porcentaje) {
     let descuento = (this.precio * porcentaje) / 100;
     this.precio = this.precio - descuento;
+    console.log("Descuento del " + porcentaje + "% aplicado a " + this.nombre + ". Nuevo precio: $" + this.precio + " USD");
   }
 }
 
@@ -36,32 +41,41 @@ const catalogoTienda = [
 
 const carrito = [];
 
-function obtenerTextoCatalogo() {
-  let listado = "--- CATÁLOGO DE PRODUCTOS ---\n\n";
-  for (const producto of catalogoTienda) {
-    listado = listado + producto.id + ". " + producto.nombre + 
-              " | Precio: $" + producto.precio + " USD (c/IVA: $" + producto.sumarIva() + ")" +
-              " | Stock: " + producto.stock + "\n";
+function formatearListaProductos(lista) {
+  const lineas = lista.map((producto) => {
+    return producto.id + ". " + producto.nombre + 
+           " [" + producto.categoria + "] | Precio: $" + producto.precio + 
+           " USD (c/IVA: $" + producto.sumarIva() + ") | Stock: " + producto.stock;
+  });
+
+  let textoFinal = "";
+  for (const linea of lineas) {
+    textoFinal = textoFinal + linea + "\n";
   }
-  return listado;
+  return textoFinal;
 }
 
 function mostrarResumenCarrito() {
   if (carrito.length === 0) {
     alert("Tu carrito de compras está vacío.");
+    console.log("Consulta de carrito: vacío.");
   } else {
-    let resumen = "--- RESUMEN DE TU CARRITO ---\n\n";
-    let total = 0;
+    const lineasCarrito = carrito.map((item) => {
+      const subtotal = item.producto.sumarIva() * item.cantidad;
+      return "- " + item.producto.nombre + " x" + item.cantidad + " -> Subtotal c/IVA: $" + subtotal + " USD";
+    });
 
-    for (const item of carrito) {
-      let subtotal = item.producto.sumarIva() * item.cantidad;
-      resumen = resumen + "- " + item.producto.nombre + " x" + item.cantidad + 
-                " -> Subtotal c/IVA: $" + subtotal + " USD\n";
-      total = total + subtotal;
+    let textoCarrito = "";
+    for (const linea of lineasCarrito) {
+      textoCarrito = textoCarrito + linea + "\n";
     }
 
-    resumen = resumen + "\nTOTAL COMPRA (con IVA): $" + total + " USD";
-    alert(resumen);
+    const total = carrito.reduce((acumulador, item) => {
+      return acumulador + (item.producto.sumarIva() * item.cantidad);
+    }, 0);
+
+    console.log("Total calculado en carrito con reduce: $" + total + " USD");
+    alert("--- RESUMEN DE TU CARRITO ---\n\n" + textoCarrito + "\nTOTAL COMPRA (con IVA): $" + total + " USD");
   }
 }
 
@@ -71,9 +85,9 @@ let continuar = true;
 while (continuar) {
   let opcion = prompt(
     "Hola " + nombreUsuario + ", elige una opción:\n\n" +
-    "1. Ver catálogo y comprar producto\n" +
-    "2. Ver carrito y total acumulado\n" +
-    "3. Buscar un producto en la tienda por ID o Nombre\n" +
+    "1. Ver catálogo completo y comprar por ID\n" +
+    "2. Filtrar catálogo por categoría o presupuesto\n" +
+    "3. Ver carrito y total acumulado\n" +
     "4. Finalizar compra y salir (o escribe ESC)"
   );
 
@@ -84,26 +98,23 @@ while (continuar) {
   }
 
   if (opcion === "1") {
-    let mensaje = obtenerTextoCatalogo() + "\nIngresa el ID del producto que deseas comprar:";
-    let entradaId = prompt(mensaje);
+    const disponibles = catalogoTienda.filter((p) => p.stock > 0);
+    console.log("Productos filtrados con stock disponible:", disponibles);
+
+    const mensaje = "--- CATÁLOGO DISPONIBLE ---\n\n" + formatearListaProductos(disponibles) + "\nIngresa el ID del producto que deseas comprar:";
+    const entradaId = prompt(mensaje);
 
     if (entradaId !== null && entradaId !== "") {
-      let idSeleccionado = parseInt(entradaId);
-      
-      let productoEncontrado = null;
-      for (const p of catalogoTienda) {
-        if (p.id === idSeleccionado) {
-          productoEncontrado = p;
-          break;
-        }
-      }
+      const idSeleccionado = parseInt(entradaId);
+      const productoEncontrado = catalogoTienda.find((p) => p.id === idSeleccionado);
+      console.log("Resultado de búsqueda por ID con find:", productoEncontrado);
 
-      if (productoEncontrado !== null) {
-        let entradaCantidad = prompt("¿Cuántas unidades de '" + productoEncontrado.nombre + "' deseas?");
-        let cantidad = parseInt(entradaCantidad);
+      if (productoEncontrado !== undefined) {
+        const entradaCantidad = prompt("¿Cuántas unidades de '" + productoEncontrado.nombre + "' deseas?");
+        const cantidad = parseInt(entradaCantidad);
 
         if (cantidad > 0) {
-          let ventaExitosa = productoEncontrado.vender(cantidad);
+          const ventaExitosa = productoEncontrado.vender(cantidad);
 
           if (ventaExitosa) {
             carrito.push({ producto: productoEncontrado, cantidad: cantidad });
@@ -120,33 +131,45 @@ while (continuar) {
     }
 
   } else if (opcion === "2") {
-    mostrarResumenCarrito();
+    const tipoFiltro = prompt(
+      "¿Cómo deseas filtrar el catálogo?\n\n" +
+      "1. Por categoría (Cámaras / Objetivos)\n" +
+      "2. Por precio máximo (sin IVA)"
+    );
 
-  } else if (opcion === "3") {
-    let busqueda = prompt("Ingresa el nombre del producto o categoría que deseas buscar:");
+    if (tipoFiltro === "1") {
+      const catBuscada = prompt("Ingresa la categoría (Cámaras o Objetivos):");
+      if (catBuscada !== null && catBuscada !== "") {
+        const filtrados = catalogoTienda.filter((p) => p.categoria.toLowerCase() === catBuscada.toLowerCase());
+        console.log("Resultado de filter por categoría (" + catBuscada + "):", filtrados);
 
-    if (busqueda !== null && busqueda !== "") {
-      let coincidencia = null;
-      for (const p of catalogoTienda) {
-        if (p.nombre.toLowerCase() === busqueda.toLowerCase() || p.categoria.toLowerCase() === busqueda.toLowerCase()) {
-          coincidencia = p;
-          break;
+        if (filtrados.length > 0) {
+          alert("--- PRODUCTOS EN CATEGORÍA: " + catBuscada.toUpperCase() + " ---\n\n" + formatearListaProductos(filtrados));
+        } else {
+          alert("No se encontraron productos en la categoría '" + catBuscada + "'.");
         }
       }
 
-      if (coincidencia !== null) {
-        alert(
-          "Producto encontrado:\n" +
-          "ID: " + coincidencia.id + "\n" +
-          "Nombre: " + coincidencia.nombre + "\n" +
-          "Precio sin IVA: $" + coincidencia.precio + " USD\n" +
-          "Precio con IVA (21%): $" + coincidencia.sumarIva() + " USD\n" +
-          "Stock disponible: " + coincidencia.stock
-        );
+    } else if (tipoFiltro === "2") {
+      const entradaMax = prompt("Ingresa tu presupuesto máximo en USD (sin IVA):");
+      const precioMax = parseFloat(entradaMax);
+
+      if (precioMax > 0) {
+        const dentroPresupuesto = catalogoTienda.filter((p) => p.precio <= precioMax);
+        console.log("Resultado de filter por precio <= $" + precioMax + ":", dentroPresupuesto);
+
+        if (dentroPresupuesto.length > 0) {
+          alert("--- PRODUCTOS HASTA $" + precioMax + " USD ---\n\n" + formatearListaProductos(dentroPresupuesto));
+        } else {
+          alert("No hay productos disponibles dentro de ese presupuesto.");
+        }
       } else {
-        alert("No se encontró ningún producto que coincida con '" + busqueda + "'.");
+        alert("Ingresa un monto numérico válido.");
       }
     }
+
+  } else if (opcion === "3") {
+    mostrarResumenCarrito();
 
   } else {
     alert("Opción no válida. Inténtalo de nuevo.");
