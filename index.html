@@ -3,29 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tienda de Cámaras y Objetivos</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="main.js" defer></script>
+  <title>PHOTOHOUSE — Cámaras y Objetivos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header>
     <nav class="nav-contenedor">
-      <span class="logo">Tienda</span>
-      <ul>
-        <li><a href="#">Catálogo</a></li>
-        <li><a href="#">Cámaras</a></li>
-        <li><a href="#">Objetivos</a></li>
-        <li><a href="#">Carrito</a></li>
+      <a href="index.html" class="logo">PHOTOHOUSE</a>
+      <ul class="menu-nav">
+        <li class="desplegable" id="menu-desplegable">
+          <a href="#" id="nav-productos" class="btn-desplegable">Productos ▾</a>
+          <div class="cortina-full">
+            <div class="cortina-contenedor">
+              <ul class="cortina-lista">
+                <li><a href="#" id="nav-todos" class="activo">Todos los equipos</a></li>
+                <li><a href="#" id="nav-camaras">Cámaras</a></li>
+                <li><a href="#" id="nav-lentes">Lentes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="carrito.html" class="link-carrito">Carrito (<span id="contador-carrito">0</span>)</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="contenedor-principal">
-    <div class="caja">
-      <h1>Tienda de Cámaras y Objetivos</h1>
-      <p>Simulador interactivo de compras. Utiliza las ventanas emergentes del navegador para operar el catálogo y el carrito.</p>
-      <p class="nota">Presiona F5 para recargar la página y reiniciar la sesión de compra.</p>
+  <section class="banner">
+    <div class="banner-contenido">
+      <span class="banner-etiqueta">SERIE PROFESIONAL</span>
+      <h1>Cámaras y Objetivos de Alto Rendimiento</h1>
+      <p>Descubre cuerpos mirrorless y ópticas luminosas diseñadas para capturar cada detalle con máxima precisión.</p>
     </div>
+  </section>
+
+  <main class="contenedor-principal">
+    <div id="mensaje-feedback" class="feedback oculto"></div>
+
+    <section class="caja-admin">
+      <div class="admin-texto">
+        <h2>Registrar Nuevo Equipo</h2>
+        <p>Añade modelos al inventario activo de la tienda.</p>
+      </div>
+      <div class="fila-inputs">
+        <input type="text" id="input-nombre" placeholder="Modelo (ej. Sony Alpha a7C II)">
+        <input type="number" id="input-precio" placeholder="Precio USD">
+        <select id="input-categoria">
+          <option value="Cámaras">Cámaras</option>
+          <option value="Lentes">Lentes</option>
+        </select>
+        <button id="btn-crear" class="btn-primario">Agregar al Catálogo</button>
+      </div>
+    </section>
+
+    <section class="seccion-catalogo">
+      <div class="cabecera-seccion">
+        <div class="titulo-grupo">
+          <h2 id="titulo-catalogo">Catálogo Completo</h2>
+          <span id="contador-resultados" class="subtitulo-contador">12 productos</span>
+        </div>
+        <input type="text" id="input-buscador" placeholder="Buscar modelo...">
+      </div>
+      <div id="contenedor-productos" class="lista-flex"></div>
+    </section>
   </main>
+
+  <footer class="pie-pagina">
+    <div class="footer-contenedor">
+      <div class="footer-superior">
+        <div class="footer-marca">
+          <span class="logo">PHOTOHOUSE</span>
+          <p>Equipamiento fotográfico profesional, cuerpos mirrorless y ópticas de alto rendimiento.</p>
+        </div>
+
+        <div class="footer-columna">
+          <span class="footer-titulo">Navegación</span>
+          <ul>
+            <li><a href="index.html">Catálogo de Productos</a></li>
+            <li><a href="carrito.html">Carrito de Compras</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-columna">
+          <span class="footer-titulo">Información</span>
+          <ul>
+            <li><span>Precios expresados en USD</span></li>
+            <li><span>IVA (21%) calculado automáticamente</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-inferior">
+        <p>PHOTOHOUSE — Simulador de E-Commerce</p>
+        <p>Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

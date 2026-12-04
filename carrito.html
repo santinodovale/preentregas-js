@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito — PHOTOHOUSE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/carrito.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="nav-contenedor">
+      <a href="index.html" class="logo">PHOTOHOUSE</a>
+      <ul class="menu-nav">
+        <li class="desplegable">
+          <a href="index.html" id="nav-productos-carrito" class="btn-desplegable">Productos ▾</a>
+          <div class="cortina-full">
+            <div class="cortina-contenedor">
+              <ul class="cortina-lista">
+                <li><a href="index.html" id="nav-todos-carrito">Todos los equipos</a></li>
+                <li><a href="index.html" id="nav-camaras-carrito">Cámaras</a></li>
+                <li><a href="index.html" id="nav-lentes-carrito">Lentes</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="carrito.html" class="link-carrito">Carrito (<span id="contador-carrito">0</span>)</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="banner">
+    <div class="banner-contenido">
+      <span class="banner-etiqueta">RESUMEN DE COMPRA</span>
+      <h1>Tu Carrito de Equipos</h1>
+      <p>Verifica los productos seleccionados y el importe total con IVA (21%) incluido.</p>
+    </div>
+  </section>
+
+  <main class="contenedor-principal">
+    <div id="mensaje-feedback" class="feedback oculto"></div>
+
+    <section class="caja-carrito">
+      <div class="cabecera-seccion">
+        <h2>Productos Seleccionados</h2>
+        <a href="index.html" class="btn-secundario">Seguir Explorando</a>
+      </div>
+      <div id="contenedor-carrito" class="lista-flex lista-carrito-vertical"></div>
+      <div class="pie-carrito">
+        <p class="total-texto">Total Final (IVA incluido): <strong id="total-carrito">$0 USD</strong></p>
+        <button id="btn-vaciar" class="btn-eliminar">Vaciar Carrito</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    <div class="footer-contenedor">
+      <div class="footer-superior">
+        <div class="footer-marca">
+          <span class="logo">PHOTOHOUSE</span>
+          <p>Equipamiento fotográfico profesional, cuerpos mirrorless y ópticas de alto rendimiento.</p>
+        </div>
+
+        <div class="footer-columna">
+          <span class="footer-titulo">Navegación</span>
+          <ul>
+            <li><a href="index.html">Catálogo de Productos</a></li>
+            <li><a href="carrito.html">Carrito de Compras</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-columna">
+          <span class="footer-titulo">Información</span>
+          <ul>
+            <li><span>Precios expresados en USD</span></li>
+            <li><span>IVA (21%) calculado automáticamente</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-inferior">
+        <p>PHOTOHOUSE — Simulador de E-Commerce</p>
+        <p>Todos los derechos reservados</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
