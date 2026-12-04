@@ -8,7 +8,11 @@ class Producto {
   }
 
   sumarIva() {
-    const precioConIva = this.precio * 1.21;
+    return this.precio * 1.21;
+  }
+
+  mostrarPrecioConIva() {
+    const precioConIva = this.sumarIva();
     console.log("Cálculo de IVA para " + this.nombre + ": $" + precioConIva + " USD");
     return precioConIva;
   }
@@ -38,6 +42,10 @@ const catalogoTienda = [
   new Producto(4, "Lente Canon 50mm f/1.8", 200, 10, "Objetivos"),
   new Producto(5, "Lente Sigma 35mm f/1.4", 700, 2, "Objetivos")
 ];
+
+for (const producto of catalogoTienda) {
+  producto.mostrarPrecioConIva();
+}
 
 const carrito = [];
 
